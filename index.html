@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Fathan'adli - Content Creator, Trader, dan Web Developer">
+    <title>Portofolio Fathan'adli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabel CSS untuk tema neon */
+        :root {
+            --neon-blue: #0ff0fc;
+            --neon-pink: #ff00ff;
+            --neon-purple: #8a2be2;
+            --neon-green: #39ff14;
+            --dark-bg: #0a0a16;
+            --darker-bg: #050510;
+            --card-bg: rgba(15, 15, 35, 0.7);
+            --text-color: #e0e0ff;
+            --text-glow: rgba(224, 224, 255, 0.8);
+        }
+
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(10, 80, 150, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 60%, rgba(150, 10, 150, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(0, 200, 200, 0.1) 0%, transparent 20%);
+        }
+
+        /* Animasi kilauan latar belakang */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: sparkle 2s infinite;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background-color: rgba(10, 10, 25, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 100, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 240, 252, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-links a:hover:before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.3);
+        }
+
+        /* Menu toggle untuk mobile */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--dark-bg), var(--darker-bg));
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        /* Fallback untuk gambar hero */
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('banner.jpg') center/cover no-repeat;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 252, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            }
+            to {
+                text-shadow: 0 0 20px var(--neon-pink), 0 0 30px var(--neon-pink), 0 0 40px var(--neon-pink);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-glow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 240, 252, 0.7);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            margin: 1rem auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-img-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* PERBAIKAN: Mengganti properti webkit-mask dengan border-image */
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background: 
+                linear-gradient(var(--dark-bg), var(--dark-bg)) padding-box,
+                linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green)) border-box;
+            box-shadow: 0 0 20px var(--neon-blue);
+            animation: profile-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes profile-glow {
+            from {
+                box-shadow: 0 0 20px var(--neon-blue);
+            }
+            to {
+                box-shadow: 0 0 30px var(--neon-pink), 0 0 40px var(--neon-purple);
+            }
+        }
+
+        /* Fallback untuk gambar profil */
+        .profile-fallback {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--darker-bg);
+            border: 4px solid transparent;
+            background: 
+                linear-gradient(var(--darker-bg), var(--darker-bg)) padding-box,
+                linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green)) border-box;
+            box-shadow: 0 0 20px var(--neon-blue);
+            animation: profile-glow 3s ease-in-out infinite alternate;
+        }
+
+        .profile-fallback span {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+            font-size: 1.8rem;
+        }
+
+        .education-list {
+            margin-top: 2rem;
+        }
+
+        .education-list li {
+            margin-bottom: 1rem;
+            list-style-type: none;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .education-list li:before {
+            content: "▸";
+            color: var(--neon-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        /* Cards Styling */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green), var(--neon-purple));
+            z-index: -1;
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover:before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 240, 252, 0.2);
+        }
+
+        .card h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 100, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 240, 252, 0.2);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+        }
+
+        .skill-item h3 {
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Projects Section */
+        .project-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(100, 100, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 240, 252, 0.2);
+        }
+
+        .project-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--darker-bg);
+        }
+
+        .project-img:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, var(--dark-bg));
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+            font-size: 1.4rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            background-color: var(--darker-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 240, 252, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to bottom, var(--dark-bg), var(--darker-bg));
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: var(--card-bg);
+            width: 150px;
+            border: 1px solid rgba(100, 100, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-link:hover {
+            color: var(--neon-blue);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 240, 252, 0.3);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+        }
+
+        .contact-link i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            color: var(--text-color);
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(100, 100, 255, 0.2);
+        }
+
+        /* Loading state */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(10, 10, 25, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                border-top: 1px solid rgba(100, 100, 255, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-links {
+                gap: 1.5rem;
+            }
+
+            .contact-link {
+                width: 130px;
+                padding: 1rem;
+            }
+
+            .project-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Efek partikel */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efek partikel -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Fathan'adli</div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">Tentang Saya</a></li>
+                    <li><a href="#achievements">Pencapaian</a></li>
+                    <li><a href="#skills">Keahlian</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Fathan'adli</h1>
+                <p>Content Creator, Trader, dan Web Developer</p>
+                <a href="#about" class="btn">Jelajahi Portofolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="profile-img-container">
+                    <img src="profil.jpg" alt="Foto Profil Fathan'adli" class="profile-img" id="profileImage" onerror="showProfileFallback()">
+                    <div class="profile-fallback" id="profileFallback" style="display: none;">
+                        <span>FA</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Halo, saya Fathan'adli</h3>
+                    <p>Saya tinggal di Diski Medan Sunggal, Kabupaten Deli Serdang, Sumatera Utara. Saya memiliki minat dalam berbagai bidang termasuk pembuatan konten, trading, dan pengembangan web.</p>
+                    
+                    <h3>Riwayat Pendidikan</h3>
+                    <ul class="education-list">
+                        <li>TK R.A Raudathul Hasna</li>
+                        <li>SD BinaKarya</li>
+                        <li>SD Baiti Janati</li>
+                        <li>SMP YPI Khansa Khalifah</li>
+                        <li>SMK Putra Anda Binjai</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title">Pencapaian</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Sertifikat Dicoding</h3>
+                    <p>Saya telah menyelesaikan kursus dan mendapatkan sertifikat dari Dicoding, platform belajar pemrograman terkemuka di Indonesia.</p>
+                    <a href="https://drive.google.com/drive/folders/1xh0MLXCNLPUKyTWBsWdJL9ODKP23_zY9?usp=drive_link" class="btn" target="_blank" rel="noopener">Lihat Sertifikat</a>
+                </div>
+                <div class="card">
+                    <h3>Content Creator YouTube</h3>
+                    <p>Saya adalah seorang content creator di YouTube dengan channel MinLuCraft yang fokus pada konten dakwah dan game yang menyenangkan.</p>
+                    <a href="https://www.youtube.com/@MinLuCraft" class="btn" target="_blank" rel="noopener">Kunjungi Channel</a>
+                </div>
+                <div class="card">
+                    <h3>Trader Sukses di Itemku</h3>
+                    <p>Saya memiliki toko online di Itemku.com dengan rating bintang hampir sempurna dan telah melayani pembeli dari berbagai negara.</p>
+                    <a href="https://www.itemku.com/t/indeunstore?c=ID" class="btn" target="_blank" rel="noopener">Kunjungi Toko</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Keahlian</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h3>Content Creation</h3>
+                    <p>Membuat konten video menarik untuk platform YouTube, khususnya konten dakwah dan gaming.</p>
+                </div>
+                <div class="skill-item">
+                    <h3>Trading & E-commerce</h3>
+                    <p>Berpengalaman dalam trading barang game dan menjualnya melalui platform e-commerce seperti Itemku.com.</p>
+                </div>
+                <div class="skill-item">
+                    <h3>Web Development</h3>
+                    <p>Mengembangkan website menggunakan HTML, CSS, dan JavaScript untuk berbagai kebutuhan.</p>
+                </div>
+                <div class="skill-item">
+                    <h3>Bisnis Online</h3>
+                    <p>Memiliki pengalaman dalam mengelola toko online dan melayani pelanggan dari berbagai negara.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Proyek</h2>
+            <div class="project-cards">
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('kalara.jpg')">
+                        <span style="color: var(--text-color); z-index: 2; position: relative;">Kalara Caffe</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Kalara Caffe Online</h3>
+                        <p>Website untuk Kalara Caffe yang dibuat menggunakan HTML, CSS, dan JavaScript.</p>
+                        <a href="https://fathanadlirpl23-lab.github.io/kalara-caffe" class="btn" target="_blank" rel="noopener">Lihat Website</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('protech.jpg')">
+                        <span style="color: var(--text-color); z-index: 2; position: relative;">PT. Protech Academy</span>
+                    </div>
+                    <div class="project-info">
+                        <h3>Sistem Informasi PT. Protech Academy Binjai</h3>
+                        <p>Website sistem informasi untuk PT. Protech Academy Binjai.</p>
+                        <a href="https://verozaxero-pixel.github.io/Projek-Fathanadli-PT.Protech-Acadmy-Binjai/" class="btn" target="_blank" rel="noopener">Lihat Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Bukti Penjualan Itemku</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="foto1.jpg" alt="Bukti Penjualan 1" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bukti Penjualan 1</span>';">
+                </div>
+                <div class="gallery-item">
+                    <img src="foto2.jpg" alt="Bukti Penjualan 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bukti Penjualan 2</span>';">
+                </div>
+                <div class="gallery-item">
+                    <img src="foto3.jpg" alt="Bukti Penjualan 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Bukti Penjualan 3</span>';">
+                </div>
+                <div class="gallery-item">
+                    <img src="foto4.jpg" alt="Status Toko" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Status Toko</span>';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <p>Silakan hubungi saya melalui platform berikut:</p>
+            <div class="contact-links">
+                <a href="https://www.youtube.com/@MinLuCraft" class="contact-link" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://www.itemku.com/t/indeunstore?c=ID" class="contact-link" target="_blank" rel="noopener">
+                    <i class="fas fa-store"></i>
+                    <span>Itemku</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1xh0MLXCNLPUKyTWBsWdJL9ODKP23_zY9?usp=drive_link" class="contact-link" target="_blank" rel="noopener">
+                    <i class="fab fa-google-drive"></i>
+                    <span>Google Drive</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Fathan'adli. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk menampilkan fallback gambar profil
+        function showProfileFallback() {
+            const profileImage = document.getElementById('profileImage');
+            const profileFallback = document.getElementById('profileFallback');
+            
+            if (profileImage && profileFallback) {
+                profileImage.style.display = 'none';
+                profileFallback.style.display = 'flex';
+            }
+        }
+
+        // Cek apakah gambar profil berhasil dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileImage = document.getElementById('profileImage');
+            if (profileImage) {
+                profileImage.onerror = showProfileFallback;
+                
+                // Jika gambar tidak memiliki src atau src kosong
+                if (!profileImage.src || profileImage.src === window.location.href) {
+                    showProfileFallback();
+                }
+            }
+
+            // Efek partikel
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            // Membuat partikel
+            function createParticles() {
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Posisi acak
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = Math.random() * 100 + 'vh';
+                    
+                    // Ukuran acak
+                    const size = Math.random() * 3 + 1;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    
+                    // Animasi dengan delay acak
+                    particle.style.animationDelay = Math.random() * 15 + 's';
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            createParticles();
+            
+            // Efek kilauan saat mengklik
+            document.addEventListener('click', function(e) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2000);
+            });
+            
+            // Smooth scrolling untuk navigasi
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Tutup menu mobile setelah mengklik link
+                        if (window.innerWidth <= 768) {
+                            navLinks.classList.remove('active');
+                        }
+                    }
+                });
+            });
+            
+            // Toggle menu mobile
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+                
+                // Tutup menu saat mengklik di luar
+                document.addEventListener('click', function(e) {
+                    if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
